@@ -1,0 +1,13 @@
+{
+  "name": "campus-registration",
+  "private": true,
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "test": "npm run test -w server && npm run test -w client",
+    "db:setup": "npm run db:setup -w server",
+    "db:demo": "npm run db:demo -w server"
+  },
+  "devDependencies": {"concurrently": "^9.1.2"}
+}
